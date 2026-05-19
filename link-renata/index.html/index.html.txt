@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promessa | Estratégia Digital</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Bricolage+Grotesque:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bordo: #501e2c;
+      --bege: #ccc5b6;
+      --off: #f7f4f1;
+      --cinza: #e1e1e1;
+      --grafite: #393539;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      background: var(--off);
+      color: var(--grafite);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--bordo);
+      font-weight: 600;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(247, 244, 241, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(80, 30, 44, 0.08);
+    }
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--bordo);
+      letter-spacing: 2px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 34px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 26px;
+      background: var(--bordo);
+      color: white;
+      border-radius: 3px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-weight: 700;
+      border: 1px solid var(--bordo);
+      transition: .35s ease;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--bordo);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--bordo);
+    }
+
+    .btn-outline:hover {
+      background: var(--bordo);
+      color: white;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding-top: 100px;
+      background:
+        radial-gradient(circle at right, rgba(204,197,182,.45), transparent 38%),
+        linear-gradient(180deg, #fbf8f5 0%, #f2eeea 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--bordo);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: .98;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--bordo);
+    }
+
+    .hero p {
+      max-width: 520px;
+      font-size: 19px;
+      line-height: 1.55;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 620px;
+      border-radius: 280px 280px 8px 8px;
+      background:
+        linear-gradient(rgba(80,30,44,.05), rgba(80,30,44,.05)),
+        url("foto-renata");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 40px 90px rgba(80,30,44,.18);
+    }
+
+    .hero-card {
+      position: absolute;
+      right: -30px;
+      bottom: 70px;
+      width: 260px;
+      padding: 30px;
+      background: rgba(80, 30, 44, .92);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 14px;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img {
+      height: 520px;
+      background:
+        linear-gradient(rgba(80,30,44,.08), rgba(80,30,44,.08)),
+        url("https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about h2,
+    .services h2,
+    .portfolio h2,
+    .testimonials h2 {
+      font-size: clamp(36px, 4vw, 58px);
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+
+    .about p {
+      font-size: 18px;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .pillar {
+      border-top: 1px solid rgba(80,30,44,.25);
+      padding-top: 20px;
+    }
+
+    .pillar h4 {
+      color: var(--bordo);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .services {
+      background: #fbf8f5;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 50px;
+    }
+
+    .section-head p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 34px;
+      min-height: 230px;
+      border: 1px solid rgba(80,30,44,.14);
+      background: rgba(255,255,255,.55);
+      transition: .35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: white;
+      box-shadow: 0 25px 60px rgba(80,30,44,.12);
+    }
+
+    .card span {
+      font-size: 34px;
+      color: var(--bordo);
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 1.3px;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .results {
+      background: linear-gradient(90deg, var(--bordo) 0 32%, #f7f4f1 32% 100%);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .results h2 {
+      color: white;
+      font-size: 46px;
+      line-height: 1.1;
+    }
+
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .number strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      color: var(--bordo);
+      font-weight: 500;
+    }
+
+    .number p {
+      margin-top: 12px;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .project {
+      height: 260px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition: .35s ease;
+    }
+
+    .project:hover {
+      transform: scale(.97);
+      filter: brightness(.85);
+    }
+
+    .project:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"); }
+    .project:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"); }
+    .project:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&q=80"); }
+    .project:nth-child(4) { background-image: url("https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80"); }
+    .project:nth-child(5) { background-image: url("https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?auto=format&fit=crop&w=600&q=80"); }
+
+    .testimonials {
+      background: #fbf8f5;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 40px;
+    }
+
+    .testimonial {
+      padding: 38px;
+      background: white;
+      border: 1px solid rgba(80,30,44,.12);
+      box-shadow: 0 20px 50px rgba(80,30,44,.06);
+    }
+
+    .testimonial .quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      color: var(--bordo);
+      line-height: 1;
+    }
+
+    .testimonial p {
+      font-size: 16px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .testimonial strong {
+      color: var(--bordo);
+    }
+
+    .cta {
+      background: radial-gradient(circle at right, rgba(204,197,182,.25), transparent 38%), var(--bordo);
+      color: white;
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .cta h2 {
+      color: white;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1.08;
+      max-width: 850px;
+      margin: 0 auto 34px;
+    }
+
+    .cta .btn {
+      background: var(--bege);
+      color: var(--bordo);
+      border-color: var(--bege);
+    }
+
+    footer {
+      padding: 70px 0 30px;
+      background: #f7f4f1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    footer h4 {
+      color: var(--bordo);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    footer p,
+    footer a {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--grafite);
+    }
+
+    .copy {
+      border-top: 1px solid rgba(80,30,44,.12);
+      padding-top: 24px;
+      font-size: 13px;
+      opacity: .75;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about,
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 500px;
+      }
+
+      .cards,
+      .pillars,
+      .numbers,
+      .portfolio-grid,
+      .testimonial-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-card {
+        right: 20px;
+        bottom: 30px;
+      }
+
+      .cards,
+      .pillars,
+      .numbers,
+      .portfolio-grid,
+      .testimonial-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Renata Cardoso MKT</div>
+
+        <div class="menu">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </div>
+
+        <a href="#contato" class="btn">Falar comigo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Estratégia · Posicionamento · Conteúdo</div>
+
+          <h1>
+            Marcas fortes não disputam atenção.
+            <em>Elas dominam percepção.</em>
+          </h1>
+
+          <p>
+            Estratégia, posicionamento e conteúdo pensados para transformar marcas em autoridade, desejo e venda.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contato" class="btn">Quero posicionar minha marca</a>
+            <a href="#portfolio" class="btn btn-outline">Ver projetos</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-card">
+            <strong>Posicionamento</strong>
+            Que gera autoridade.<br><br>
+            <strong>Conteúdo</strong>
+            Que conecta.<br><br>
+            <strong>Estratégia</strong>
+            Que transforma.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about">
+        <div class="about-img"></div>
+
+        <div>
+          <div class="eyebrow">Sobre</div>
+          <h2>Antes de vender, sua marca precisa ser desejada.</h2>
+
+          <p>
+            Toda marca comunica. Mas poucas criam percepção. E são essas que se tornam referência, atraem as pessoas certas e vendem com mais naturalidade.
+          </p>
+
+          <p>
+            Eu ajudo marcas a transformarem sua comunicação em estratégia, sua mensagem em conexão e sua presença digital em autoridade.
+          </p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <h4>Estratégia</h4>
+              <p>Direção, clareza e intenção.</p>
+            </div>
+
+            <div class="pillar">
+              <h4>Percepção</h4>
+              <p>Valor antes da oferta.</p>
+            </div>
+
+            <div class="pillar">
+              <h4>Autoridade</h4>
+              <p>Conteúdo que posiciona.</p>
+            </div>
+
+            <div class="pillar">
+              <h4>Venda</h4>
+              <p>Desejo que converte.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Serviços</div>
+          <h2>Soluções estratégicas para marcas que querem ser lembradas.</h2>
+          <p>
+            Estratégia, conteúdo e posicionamento alinhados para transformar presença digital em autoridade e vendas.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span>✦</span>
+            <h3>Estratégia Digital</h3>
+            <p>Plano estratégico personalizado para crescimento consistente.</p>
+          </div>
+
+          <div class="card">
+            <span>◇</span>
+            <h3>Branding</h3>
+            <p>Construção de marca com identidade forte e memorável.</p>
+          </div>
+
+          <div class="card">
+            <span>✧</span>
+            <h3>Posicionamento</h3>
+            <p>Definição de mensagem, valor e diferenciação competitiva.</p>
+          </div>
+
+          <div class="card">
+            <span>◌</span>
+            <h3>Consultoria Estratégica</h3>
+            <p>Análises e direcionamentos para decisões mais assertivas.</p>
+          </div>
+
+          <div class="card">
+            <span>☷</span>
+            <h3>Planejamento de Conteúdo</h3>
+            <p>Conteúdo com propósito, intenção e estrutura estratégica.</p>
+          </div>
+
+          <div class="card">
+            <span>✺</span>
+            <h3>Direção Criativa</h3>
+            <p>Conceito, estética e comunicação alinhados à essência da marca.</p>
+          </div>
+
+          <div class="card">
+            <span>▣</span>
+            <h3>Gestão de Instagram</h3>
+            <p>Gestão completa com foco em autoridade e conversão.</p>
+          </div>
+
+          <div class="card">
+            <span>✶</span>
+            <h3>Estruturação de Marca</h3>
+            <p>Organização da marca de dentro para fora com clareza.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="container results-grid">
+        <h2>Marketing não é sobre postar. É sobre construir percepção.</h2>
+
+        <div class="numbers">
+          <div class="number">
+            <strong>+200</strong>
+            <p>Marcas posicionadas</p>
+          </div>
+
+          <div class="number">
+            <strong>+1.5M</strong>
+            <p>Contas alcançadas</p>
+          </div>
+
+          <div class="number">
+            <strong>+98%</strong>
+            <p>Clientes satisfeitos</p>
+          </div>
+
+          <div class="number">
+            <strong>+7</strong>
+            <p>Anos de experiência</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Portfólio</div>
+          <h2>Estratégias que geram resultado. Marcas que deixam marca.</h2>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="project"></div>
+          <div class="project"></div>
+          <div class="project"></div>
+          <div class="project"></div>
+          <div class="project"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Depoimentos</div>
+          <h2>O que minhas clientes dizem.</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <div class="quote">“</div>
+            <p>Trabalhar com você mudou completamente a forma como minha marca é percebida. Hoje eu me posiciono com muito mais leveza e autoridade.</p>
+            <strong>Juliana M.</strong>
+          </div>
+
+          <div class="testimonial">
+            <div class="quote">“</div>
+            <p>Sua estratégia foi um divisor de águas. Clareza, organização e resultado em cada etapa do processo.</p>
+            <strong>Caroline T.</strong>
+          </div>
+
+          <div class="testimonial">
+            <div class="quote">“</div>
+            <p>A direção que eu precisava para sair do amadorismo e finalmente construir uma marca profissional e desejada.</p>
+            <strong>Larissa A.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="cta">
+      <div class="container">
+        <h2>Sua marca já comunica. A questão é: ela transmite autoridade ou apenas presença?</h2>
+        <a href="https://wa.me/5562994350464" class="btn">Construir meu posicionamento</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">Renata Cardoso MKT</div>
+        <p>Estratégia que gera percepção. Percepção que gera valor.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#depoimentos">Depoimentos</a>
+      </div>
+
+      <div>
+        <h4>Serviços</h4>
+        <a>Estratégia Digital</a>
+        <a>Branding</a>
+        <a>Posicionamento</a>
+        <a>Consultoria</a>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <a href="https://instagram.com/renatacardosomkt">Instagram</a>
+        <a href="https://wa.me/5562994350464">WhatsApp</a>
+        <a href="mailto:renata.agenciacabeca@gmail.com">renata.agenciacabeca@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="container copy">
+      © 2026 Renata Cardoso MKT. Todos os direitos reservados.
+    </div>
+  </footer>
+
+</body>
+</html>
